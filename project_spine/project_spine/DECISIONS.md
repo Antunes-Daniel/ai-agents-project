@@ -1370,7 +1370,8 @@ Homework stated in the README that could not be done in this environment:
 
 judge model: qwen3:4b-instruct (replay fixture `labs/week10/fixtures/judgments.json`)
 
-| judge threshold: 0.5 | harness: pytest 9.2.0, deepeval/gRAGAS unavailable in this environment so
+| judge threshold: 0.5 | harness: pytest 9.2.0; deepeval could not be installed in this
+environment so block 2 ran `--replay` against the recorded judgments
 
 block 2 ran `--replay` against the recorded judgments | run date: 2026-11-29 |
 
@@ -1378,17 +1379,12 @@ scored on: replay, not a live model call.
 
 
 
-Every number below comes from `--replay` / `artifacts/traces.jsonl`: Ollama and
-
-DeepEval were not reachable in this environment, so the judge was validated
-
-against the shipped 12 recorded judgments rather than a fresh model run, and the
-
-four dimensions were computed from your own recorded traces.
-
-
-
-### Conditions
+Every number below comes from `--replay` / `artifacts/traces.jsonl`: Ollama
+is reachable (`qwen3:4b-instruct` confirmed via `/api/tags`) but DeepEval
+could not be installed in this environment (pip install times out), so the
+judge was validated against the shipped 12 recorded judgments rather than a
+fresh model run, and the four dimensions were computed from your own recorded
+traces.### Conditions
 
 
 
@@ -1398,7 +1394,7 @@ four dimensions were computed from your own recorded traces.
 
 - Judge threshold: 0.5 (library default; chosen because it sits inside the measured perfect-agreement band)
 
-- Harness versions: pytest 9.2.0; deepeval / ragas not installed here
+- Harness versions: pytest 9.2.0; deepeval not installable here (pip install times out); ragas not installed
 
 - Run date: 2026-11-29
 
@@ -1713,8 +1709,10 @@ Homework stated in the README that could not be completed in this environment:
   and complete in milliseconds.
 
 - One paragraph: which metrics block a release vs. only raise a warning — not
-
   written here; per the Cost table above, the free dimension gates block a
-
   commit and the judged gates run before a release.
+- Live judge run against Ollama — Ollama is reachable (`qwen3:4b-instruct`
+  confirmed via `/api/tags`) but DeepEval could not be installed in this
+  environment, so `02_judge.py` could only run with `--replay` against the
+  recorded judgments fixture.
 
