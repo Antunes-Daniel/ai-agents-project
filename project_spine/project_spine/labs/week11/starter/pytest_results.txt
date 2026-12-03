@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Daniel Antunes\Desktop\Semester 5\Gen Ai\project_spine\ai-agents-project\project_spine\project_spine\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\Daniel Antunes\Desktop\Semester 5\Gen Ai\project_spine\ai-agents-project\project_spine\project_spine
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.16.1
+collecting ... ERROR: file or directory not found: ;
+
+collected 0 items
+
+============================ no tests ran in 0.01s ============================
