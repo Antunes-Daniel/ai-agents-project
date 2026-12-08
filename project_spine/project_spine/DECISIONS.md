@@ -1,6 +1,5 @@
 
 # Decisions
-# Decisions
 
 ## Week 1
 
