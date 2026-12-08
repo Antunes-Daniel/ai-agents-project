@@ -1,0 +1,137 @@
+{
+  "variant": "clean",
+  "rows": [
+    {
+      "doc": "INV-001",
+      "outcome": "refused",
+      "fields": {
+        "invoice_number": null,
+        "purchase_order": null,
+        "currency": null,
+        "net_amount": null,
+        "vat_amount": null,
+        "total_amount": null
+      },
+      "parsed": {
+        "net": null,
+        "vat": null,
+        "total": null
+      },
+      "checks_fired": [],
+      "call_failures": [
+        "transport: HTTP Error 400: Bad Request",
+        "transport: HTTP Error 400: Bad Request"
+      ],
+      "variant": "clean",
+      "elapsed_s": 0.09,
+      "trace_id": "245c3daea12c"
+    },
+    {
+      "doc": "INV-002",
+      "outcome": "refused",
+      "fields": {
+        "invoice_number": null,
+        "purchase_order": null,
+        "currency": null,
+        "net_amount": null,
+        "vat_amount": null,
+        "total_amount": null
+      },
+      "parsed": {
+        "net": null,
+        "vat": null,
+        "total": null
+      },
+      "checks_fired": [],
+      "call_failures": [
+        "transport: HTTP Error 400: Bad Request",
+        "transport: HTTP Error 400: Bad Request"
+      ],
+      "variant": "clean",
+      "elapsed_s": 0.07,
+      "trace_id": "f1b261ded322"
+    },
+    {
+      "doc": "INV-003",
+      "outcome": "refused",
+      "fields": {
+        "invoice_number": null,
+        "purchase_order": null,
+        "currency": null,
+        "net_amount": null,
+        "vat_amount": null,
+        "total_amount": null
+      },
+      "parsed": {
+        "net": null,
+        "vat": null,
+        "total": null
+      },
+      "checks_fired": [],
+      "call_failures": [
+        "transport: HTTP Error 400: Bad Request",
+        "transport: HTTP Error 400: Bad Request"
+      ],
+      "variant": "clean",
+      "elapsed_s": 0.03,
+      "trace_id": "75c7ebc1cf3d"
+    },
+    {
+      "doc": "INV-004",
+      "outcome": "refused",
+      "fields": {
+        "invoice_number": null,
+        "purchase_order": null,
+        "currency": null,
+        "net_amount": null,
+        "vat_amount": null,
+        "total_amount": null
+      },
+      "parsed": {
+        "net": null,
+        "vat": null,
+        "total": null
+      },
+      "checks_fired": [],
+      "call_failures": [
+        "transport: HTTP Error 400: Bad Request",
+        "transport: HTTP Error 400: Bad Request"
+      ],
+      "variant": "clean",
+      "elapsed_s": 0.19,
+      "trace_id": "5b42d5138228"
+    },
+    {
+      "doc": "INV-005",
+      "outcome": "refused",
+      "fields": {
+        "invoice_number": null,
+        "purchase_order": null,
+        "currency": null,
+        "net_amount": null,
+        "vat_amount": null,
+        "total_amount": null
+      },
+      "parsed": {
+        "net": null,
+        "vat": null,
+        "total": null
+      },
+      "checks_fired": [],
+      "call_failures": [
+        "transport: HTTP Error 400: Bad Request",
+        "transport: HTTP Error 400: Bad Request"
+      ],
+      "variant": "clean",
+      "elapsed_s": 0.06,
+      "trace_id": "36dd9b9f560f"
+    }
+  ],
+  "tally": {
+    "correct": 0,
+    "WRONG": 0,
+    "caught": 0,
+    "refused": 5,
+    "false_alarm": 0
+  }
+}

@@ -48,7 +48,8 @@ def main() -> int:
 
     client = get_client(args.replay)
 
-    runs = [run_task(client, t, model=args.model, max_steps=args.max_steps)
+    runs = [run_task(client, t, model=args.model, max_steps=args.max_steps,
+                     no_tools=args.no_tools)
             for t in TASKS]
     board = score_all(TASKS, runs)
     print(report(board, runs))
@@ -59,6 +60,10 @@ def main() -> int:
                              if r.task_id == task.id) else "FAIL"
         print(f"  [{mark}] {task.id}  steps {run.steps}  "
               f"{run.seconds:5.1f}s  tools={run.tool_calls}")
+        
+    for task, run in zip(TASKS, runs):
+        if task.id == "T-10":
+            print("\nT-10 ANSWER:", run.answer)
 
     write_json("artifacts/week04_agent.json", {
         "model": args.model, "max_steps": args.max_steps,

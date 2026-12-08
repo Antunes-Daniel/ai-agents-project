@@ -36,7 +36,7 @@
     "below_threshold": 1
   },
   "evidence_ok": 24,
-  "monolith_tokens": 9280,
-  "router_tokens": 13259,
-  "routing_call_tokens": 8710
+  "monolith_tokens": 9253,
+  "router_tokens": 13140,
+  "routing_call_tokens": 8658
 }

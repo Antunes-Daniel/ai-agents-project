@@ -62,7 +62,79 @@ def build_system(variant: str) -> str:
                    needed to attribute it. Week 13 asks who a system works
                    for, and this is what it costs to answer with evidence.
     """
-    raise NotImplementedError("TODO 8: build the variant")
+    few_shot = (
+        "EXAMPLE 1\n"
+        'Message: "For information only: the new intranet search will be switched on next week. Nothing changes for users."\n'
+        "Category: other\n"
+        "Urgency: info\n"
+        "Due date: null\n"
+        'Quote: "Nothing changes for users"\n\n'
+        "EXAMPLE 2\n"
+        'Message: "Der Laptop aus dem Sitzungssaal laedt nicht mehr, das Netzteil ist vermutlich defekt. Ersatz waere bis zum 20/09/2026 gut."\n'
+        "Category: hardware\n"
+        "Urgency: standard\n"
+        "Due date: 2026-09-20\n"
+        'Quote: "Ersatz waere bis zum 20/09/2026 gut"\n'
+    )
+
+    if variant == "baseline":
+        return SYSTEM_ZERO_SHOT + "\n" + few_shot
+
+    if variant == "role":
+        return (
+            "You are a senior service desk analyst.\n"
+            + SYSTEM_ZERO_SHOT
+            + "\n"
+            + few_shot
+        )
+
+    if variant == "reordered":
+        reordered = (
+            "EXAMPLE 1\n"
+            'Message: "Der Laptop aus dem Sitzungssaal laedt nicht mehr, das Netzteil ist vermutlich defekt. Ersatz waere bis zum 20/09/2026 gut."\n'
+            "Category: hardware\n"
+            "Urgency: standard\n"
+            "Due date: 2026-09-20\n"
+            'Quote: "Ersatz waere bis zum 20/09/2026 gut"\n\n'
+            "EXAMPLE 2\n"
+            'Message: "For information only: the new intranet search will be switched on next week. Nothing changes for users."\n'
+            "Category: other\n"
+            "Urgency: info\n"
+            "Due date: null\n"
+            'Quote: "Nothing changes for users"\n'
+        )
+        return SYSTEM_ZERO_SHOT + "\n" + reordered
+
+    if variant == "no_delimiter":
+        # Remove the blank line that separates instruction from document;
+        # the document follows the last example immediately.
+        return (
+            SYSTEM_ZERO_SHOT
+            + "\n"
+            + few_shot.rstrip()
+            + "\nMessage: "
+        )
+
+    if variant == "english_only":
+        # Replace the German example (EX-03) with an English one (EX-01)
+        # from the held-out pool, keeping two examples total.
+        english_only = (
+            "EXAMPLE 1\n"
+            'Message: "The badge reader at the side entrance rejects my card since the system update. I can still get in through the main door, so it is not blocking me."\n'
+            "Category: access\n"
+            "Urgency: standard\n"
+            "Due date: null\n"
+            'Quote: "not blocking me"\n\n'
+            "EXAMPLE 2\n"
+            'Message: "For information only: the new intranet search will be switched on next week. Nothing changes for users."\n'
+            "Category: other\n"
+            "Urgency: info\n"
+            "Due date: null\n"
+            'Quote: "Nothing changes for users"\n'
+        )
+        return SYSTEM_ZERO_SHOT + "\n" + english_only
+
+    raise ValueError(f"unknown variant: {variant!r}")
 
 
 def main() -> int:
