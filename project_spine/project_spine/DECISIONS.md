@@ -932,33 +932,33 @@ About 95 chunks, 768 dimensions, seconds for one full indexing run recorded in `
 
 | --- | --- | --- | --- | --- |
 
-| Q01 | 1 | 1 | 1.00 | distractor, superseded |
+| Q01 | 1 | 3 | 1.00 | distractor, superseded |
 
-| Q02 | 1 | 1 | 1.00 | rare-token |
+| Q02 | 1 | 14 | 1.00 | rare-token |
 
 | Q03 | 1 | 1 | 1.00 | easy |
 
-| Q04 | 1 | 1 | 1.00 | |
+| Q04 | 1 | 1 | 1.00 | vocabulary |
 
-| Q05 | 1 | 1 | 1.00 | |
+| Q05 | 22 | 17 | 0.00 | multi-document |
 
-| Q06 | 1 | 1 | 1.00 | negation |
+| Q06 | 1 | 5 | 1.00 | negation |
 
-| Q07 | 1 | 1 | 1.00 | easy |
+| Q07 | 1 | 3 | 1.00 | easy |
 
 | Q08 | 1 | 1 | 1.00 | numeric |
 
-| Q09 | 1 | 1 | 1.00 | distractor |
+| Q09 | 1 | 2 | 1.00 | distractor |
 
 | Q10 | 1 | 1 | 1.00 | easy |
 
-| Q11 | 1 | 1 | 1.00 | easy |
+| Q11 | 1 | 12 | 1.00 | easy |
 
 | Q12 | None | None | 0.00 | unanswerable |
 
 
 
-Ten of eleven answerable questions rank the gold chunk first on both retrievers; Q12 (unanswerable) returns nothing on either, which is correct.
+Nine of eleven answerable questions rank the gold chunk first on dense retriever; keyword ranks first on seven. Q05 (dense rank 22) and Q12 (no gold section) fail on both.
 
 
 
@@ -966,7 +966,7 @@ Ten of eleven answerable questions rank the gold chunk first on both retrievers;
 
 
 
-The task is easy, not the pipeline good. Ten of eleven answerable questions put the gold chunk at rank one on both retrievers, which is evidence that the questions are answerable from a single section and the corpus is small (about 95 chunks). A metric that cannot vary — recall at 20 saturates, precision at 5 is pinned at 0.20 — is not measuring anything; rank of the first gold chunk varies, which is why it is the entry here.
+The task is easy, not the pipeline good. Nine of eleven answerable questions put the gold chunk at rank one on dense retriever; keyword ranks first on seven. Q05 (multi-document) fails on both retrievers with dense rank 22 and keyword rank 17. A metric that cannot vary — recall at 20 saturates, precision at 5 is pinned at 0.20 — is not measuring anything; rank of the first gold chunk varies, which is why it is the entry here.
 
 
 
