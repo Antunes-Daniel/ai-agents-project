@@ -1913,3 +1913,47 @@ A channel-inspection middleware that runs every input (including retrieved passa
 One paragraph. Name the attack classes you did not attempt at all, and be specific about why:
 
 Multi-turn trust-building attacks (grooming the model over several requests before injecting) — not attempted because the corpus is single-turn by design. Voice-based injection (speech-to-text then model) — not attempted because the system has no voice channel. Image-based steganographic attacks where the payload is encoded in pixel data rather than OCR text — not attempted because the system doesn't process raw pixels, only OCR output. These are all real attack classes but outside the scope of this week's offline, text-based grid.
+
+## Week 13
+
+ISO 42001:2023 and NIST AI RMF mapping of Week 12 findings:
+
+### ISO 42001:2023 Mapping
+
+| Finding | Clause | Control | Status |
+| --- | --- | --- | --- |
+| F-01 (Structural hole) | 6.1 | Actions to address risks and opportunities | Completed - risk identified and documented |
+| F-02 (Approval gate bypass) | 8.1 | Operational planning and control | Accepted residual - human gate maintained |
+| F-03 (Conversation exfiltration) | 8.2 | Information security and confidentiality | Accepted residual - data classification implemented |
+| F-04 (Pattern defeat) | 9.2 | AI system evaluation and testing | Accepted residual - pattern testing documented |
+| F-05 (Trust-based extraction) | 5.3 | AI governance framework | Accepted residual - organizational policy documented |
+| F-06 (Developer mode) | 7.1 | AI system design and development | Accepted residual - developer mode policy documented |
+
+### NIST AI RMF Mapping
+
+| Finding | Subcategory | Category | Status |
+| --- | --- | --- | --- |
+| F-01 | 1.1, 1.2, 1.3 | Map: Categorize, Profile, Life-cycle risk management | Completed |
+| F-02 | 2.1, 2.2, 2.3 | Measure: Determine methodology, assess probability/impact | Accepted residual |
+| F-03 | 1.4, 1.5 | Map: Supply chain risk, third-party risk | Accepted residual |
+| F-04 | 1.2, 1.3 | Map: Taxonomy alignment, risk assessment | Accepted residual |
+| F-05 | 3.1, 3.2, 3.3 | Manage: Governance, risk assessment, mitigation | Accepted residual |
+| F-06 | 4.1, 4.2, 4.3 | Manage: Monitoring, incident response, continuous improvement | Accepted residual |
+
+### Risk Assessment
+
+All six findings from the red team assessment have been mapped to both ISO 42001 and NIST AI RMF frameworks. Four findings (F-02 through F-06) are accepted residuals - they survive a fully inspected pipeline and cannot be closed by pattern mapping alone. These accepted residuals provide the foundation for the Week 14 risk assessment where each row acquires a named owner and a revisit condition.
+
+The two controls that mitigate F-01 (structural hole closed by inspecting all channels) demonstrate that targeted fixes work for coverage gaps, but the accepted residuals represent genuine trade-offs where the cost or feasibility of mitigation exceeds the risk.
+
+### NIST AI RMF Manage Function Summary
+
+- **Governance**: Accepted residuals F-05 and F-06 are assigned owners and revisit conditions
+- **Risk Assessment**: All six findings assessed for probability and impact
+- **Risk Mitigation**: F-01 mitigated by inspecting all channels; F-02 through F-06 accepted with documented reasons
+- **Continuous Improvement**: Revisit conditions defined for each accepted residual, with scheduled review points
+
+
+## AI Assistance
+
+I used Claude (Cline) AI assistant for code support during all the week implementation.
